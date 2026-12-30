@@ -1,4 +1,4 @@
-const CACHE = "calca-v1";
+const CACHE = "calca-v2";
 const FILES = ["/calca/", "/calca/index.html", "/calca/manifest.json"];
 
 self.addEventListener("install", (e) => {
