@@ -1,0 +1,1577 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-size="medium">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>calca — Free Calculator &amp; Unit Converter</title>
+  <meta name="description" content="calca is a fast, free online calculator and unit converter. Convert feet to inches, kg to lbs, km to miles, inches to cm, Celsius to Fahrenheit, and solve everyday math instantly." />
+  <meta name="keywords" content="calca, online calculator, unit converter, ft to in, kg to lbs, km to miles, inches to cm, free calculator" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="calca — Free Calculator &amp; Unit Converter" />
+  <meta property="og:description" content="Calculate math and convert measurements like kg to lbs, ft to in, km to miles, and in to cm instantly." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563eb'/%3E%3Crect x='7' y='5' width='18' height='6' rx='2' fill='%23ffffff'/%3E%3Ccircle cx='10' cy='15' r='2' fill='%23ffffff'/%3E%3Ccircle cx='16' cy='15' r='2' fill='%23ffffff'/%3E%3Ccircle cx='22' cy='15' r='2' fill='%23ffffff'/%3E%3Ccircle cx='10' cy='21' r='2' fill='%23ffffff'/%3E%3Ccircle cx='16' cy='21' r='2' fill='%23ffffff'/%3E%3Crect x='20' y='19' width='4' height='8' rx='2' fill='%2393c5fd'/%3E%3Ccircle cx='10' cy='26' r='2' fill='%23ffffff'/%3E%3Ccircle cx='16' cy='26' r='2' fill='%23ffffff'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --base-font: 16px;
+      --bg: #0b0d10;
+      --bg-elev: #13171d;
+      --surface: #181d25;
+      --surface-hover: #212833;
+      --surface-op: #1e2636;
+      --border: #262e3a;
+      --text: #f3f6fb;
+      --text-muted: #9aa5b6;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --accent-soft: rgba(59, 130, 246, 0.16);
+      --accent-text: #ffffff;
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.14);
+      --op-text: #60a5fa;
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+    }
+
+    html[data-theme="light"] {
+      --bg: #f3f5f8;
+      --bg-elev: #ffffff;
+      --surface: #ffffff;
+      --surface-hover: #f0f3f7;
+      --surface-op: #ebf2ff;
+      --border: #dde3ec;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-soft: rgba(37, 99, 235, 0.1);
+      --accent-text: #ffffff;
+      --danger: #dc2626;
+      --danger-soft: rgba(220, 38, 38, 0.08);
+      --op-text: #1d4ed8;
+      --shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+    }
+
+    html[data-size="small"] { --base-font: 14px; }
+    html[data-size="medium"] { --base-font: 16px; }
+    html[data-size="large"] { --base-font: 18px; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      min-height: 100%;
+      font-size: var(--base-font);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--bg-elev);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+    }
+
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0.75rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 0.25rem 0.4rem 0.25rem 0;
+      border-radius: var(--radius-sm);
+    }
+
+    .brand-logo {
+      width: 2.15rem;
+      height: 2.15rem;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .brand-name {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--text);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.5rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .nav-btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--accent);
+    }
+
+    .nav-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.35rem;
+      height: 2.35rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .icon-btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--accent);
+    }
+
+    .icon-btn svg {
+      width: 1.15rem;
+      height: 1.15rem;
+    }
+
+    .nav-btn svg {
+      width: 1rem;
+      height: 1rem;
+      flex-shrink: 0;
+    }
+
+    .main {
+      flex: 1;
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 1.5rem 1rem 2.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .view {
+      width: 100%;
+      display: none;
+    }
+
+    .view.active {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      animation: fadeIn 0.18s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .calc-layout {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .calc-card {
+      width: 100%;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.15rem;
+      box-shadow: var(--shadow);
+    }
+
+    .calc-display {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.1rem;
+      min-height: 6.2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: flex-end;
+      gap: 0.35rem;
+      margin-bottom: 1rem;
+      overflow: hidden;
+    }
+
+    .calc-expr {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      min-height: 1.3rem;
+      width: 100%;
+      text-align: right;
+      overflow-x: auto;
+      white-space: nowrap;
+      scrollbar-width: none;
+    }
+
+    .calc-result {
+      font-size: 2.35rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      width: 100%;
+      text-align: right;
+      overflow-x: auto;
+      white-space: nowrap;
+      scrollbar-width: none;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .calc-preview {
+      font-size: 0.82rem;
+      color: var(--op-text);
+      min-height: 1rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.6rem;
+    }
+
+    .key {
+      height: 3.6rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 1.25rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.12s ease, transform 0.08s ease, border-color 0.12s ease;
+      user-select: none;
+    }
+
+    .key:hover {
+      background: var(--surface-hover);
+    }
+
+    .key:active {
+      transform: scale(0.95);
+    }
+
+    .key.fn {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+    }
+
+    .key.clear {
+      color: var(--danger);
+      background: var(--danger-soft);
+      border-color: transparent;
+    }
+
+    .key.op {
+      background: var(--surface-op);
+      color: var(--op-text);
+      border-color: transparent;
+      font-size: 1.4rem;
+    }
+
+    .key.eq {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: transparent;
+      font-size: 1.45rem;
+    }
+
+    .key.eq:hover {
+      background: var(--accent-hover);
+    }
+
+    .history-card {
+      width: 100%;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 0.9rem 1.05rem;
+    }
+
+    .history-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.5rem;
+    }
+
+    .history-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .text-btn {
+      background: transparent;
+      border: none;
+      color: var(--op-text);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 0.2rem 0.4rem;
+      border-radius: 6px;
+    }
+
+    .text-btn:hover {
+      background: var(--accent-soft);
+    }
+
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      max-height: 11rem;
+      overflow-y: auto;
+    }
+
+    .history-empty {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      padding: 0.4rem 0;
+    }
+
+    .history-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.45rem 0.65rem;
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+    }
+
+    .history-item:hover {
+      border-color: var(--accent);
+    }
+
+    .history-item .h-expr {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .history-item .h-val {
+      font-size: 0.95rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .meas-wrap {
+      width: 100%;
+      max-width: 720px;
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    .meas-header {
+      text-align: center;
+    }
+
+    .meas-header h1 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.25rem;
+    }
+
+    .meas-header p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .cat-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.45rem;
+    }
+
+    .cat-tab {
+      padding: 0.45rem 0.95rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .cat-tab:hover {
+      color: var(--text);
+      border-color: var(--accent);
+    }
+
+    .cat-tab.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .conv-card {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.35rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .conv-grid {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 0.85rem;
+      align-items: end;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      min-width: 0;
+    }
+
+    .field-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .conv-input, .conv-select {
+      width: 100%;
+      padding: 0.7rem 0.85rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .conv-input {
+      font-size: 1.35rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .conv-input:focus, .conv-select:focus {
+      border-color: var(--accent);
+    }
+
+    .conv-result-box {
+      padding: 0.7rem 0.85rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--accent-soft);
+      color: var(--text);
+      font-size: 1.35rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      min-height: 3.1rem;
+      display: flex;
+      align-items: center;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    .swap-btn {
+      width: 2.7rem;
+      height: 2.7rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 0.15rem;
+      transition: all 0.18s ease;
+    }
+
+    .swap-btn:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-text);
+      transform: rotate(180deg);
+    }
+
+    .conv-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .formula-pill {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .quick-section h2 {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.65rem;
+    }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 0.6rem;
+    }
+
+    .quick-btn {
+      padding: 0.7rem 0.85rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--text);
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 0.15s ease, background 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .quick-btn:hover {
+      border-color: var(--accent);
+      background: var(--surface-hover);
+    }
+
+    .quick-btn strong {
+      font-size: 0.9rem;
+    }
+
+    .quick-btn span {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.58);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 420px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.35rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+      animation: fadeIn 0.16s ease;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-head h2 {
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    .setting-block {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .setting-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .seg-group {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.5rem;
+    }
+
+    .seg-group.three {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .seg-btn {
+      padding: 0.6rem 0.75rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .seg-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .seg-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .email-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .email-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .email-addr {
+      font-weight: 700;
+      color: var(--op-text);
+      text-decoration: none;
+      word-break: break-all;
+    }
+
+    .email-addr:hover {
+      text-decoration: underline;
+    }
+
+    .copy-pill {
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .copy-pill:hover {
+      border-color: var(--accent);
+    }
+
+    .footer {
+      text-align: center;
+      padding: 1rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 1.25rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--text);
+      color: var(--bg);
+      padding: 0.55rem 1rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 60;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 600px) {
+      .conv-grid {
+        grid-template-columns: 1fr;
+      }
+      .swap-btn {
+        margin: 0 auto;
+        transform: rotate(90deg);
+      }
+      .swap-btn:hover {
+        transform: rotate(270deg);
+      }
+      .key {
+        height: 3.35rem;
+      }
+      .calc-result {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <button class="brand" id="brandBtn" type="button" aria-label="calca home">
+        <svg class="brand-logo" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="36" height="36" rx="9" fill="#2563eb" />
+          <rect x="8" y="6" width="20" height="7" rx="2" fill="#ffffff" />
+          <circle cx="11.5" cy="18" r="2.2" fill="#ffffff" />
+          <circle cx="18" cy="18" r="2.2" fill="#ffffff" />
+          <circle cx="24.5" cy="18" r="2.2" fill="#93c5fd" />
+          <circle cx="11.5" cy="24" r="2.2" fill="#ffffff" />
+          <circle cx="18" cy="24" r="2.2" fill="#ffffff" />
+          <rect x="22.3" y="21.8" width="4.4" height="9.2" rx="2.2" fill="#93c5fd" />
+          <circle cx="11.5" cy="29.5" r="2.2" fill="#ffffff" />
+          <circle cx="18" cy="29.5" r="2.2" fill="#ffffff" />
+        </svg>
+        <span class="brand-name">calca</span>
+      </button>
+
+      <nav class="header-actions" aria-label="Main navigation">
+        <button class="nav-btn" id="measurementsBtn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z" />
+            <path d="m14.5 12.5 2-2" />
+            <path d="m11.5 9.5 2-2" />
+            <path d="m8.5 6.5 2-2" />
+            <path d="m17.5 15.5 2-2" />
+          </svg>
+          <span>Measurements</span>
+        </button>
+
+        <button class="icon-btn" id="settingsBtn" type="button" aria-label="Open settings" title="Settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z" />
+          </svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main">
+    <section class="view active" id="calculatorView" aria-label="Calculator">
+      <div class="calc-layout">
+        <div class="calc-card">
+          <div class="calc-display">
+            <div class="calc-expr" id="calcExpr" aria-live="polite"></div>
+            <div class="calc-result" id="calcResult" aria-live="polite">0</div>
+            <div class="calc-preview" id="calcPreview"></div>
+          </div>
+
+          <div class="keypad" id="keypad">
+            <button class="key clear" type="button" data-action="clear">AC</button>
+            <button class="key fn" type="button" data-action="backspace" aria-label="Backspace">⌫</button>
+            <button class="key fn" type="button" data-action="percent">%</button>
+            <button class="key op" type="button" data-op="÷">÷</button>
+
+            <button class="key" type="button" data-num="7">7</button>
+            <button class="key" type="button" data-num="8">8</button>
+            <button class="key" type="button" data-num="9">9</button>
+            <button class="key op" type="button" data-op="×">×</button>
+
+            <button class="key" type="button" data-num="4">4</button>
+            <button class="key" type="button" data-num="5">5</button>
+            <button class="key" type="button" data-num="6">6</button>
+            <button class="key op" type="button" data-op="−">−</button>
+
+            <button class="key" type="button" data-num="1">1</button>
+            <button class="key" type="button" data-num="2">2</button>
+            <button class="key" type="button" data-num="3">3</button>
+            <button class="key op" type="button" data-op="+">+</button>
+
+            <button class="key fn" type="button" data-action="sign">+/−</button>
+            <button class="key" type="button" data-num="0">0</button>
+            <button class="key" type="button" data-num=".">.</button>
+            <button class="key eq" type="button" data-action="equals">=</button>
+          </div>
+        </div>
+
+        <div class="history-card">
+          <div class="history-head">
+            <span class="history-title">Recent</span>
+            <button class="text-btn" id="clearHistoryBtn" type="button">Clear</button>
+          </div>
+          <div class="history-list" id="historyList">
+            <div class="history-empty">No calculations yet. Try 2 + 2.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="measurementsView" aria-label="Measurements converter">
+      <div class="meas-wrap">
+        <div class="meas-header">
+          <h1>Measurements Converter</h1>
+          <p>Convert ft to in, kg to lbs, km to miles, in to cm, and more.</p>
+        </div>
+
+        <div class="cat-tabs" id="catTabs" role="tablist" aria-label="Measurement categories"></div>
+
+        <div class="conv-card">
+          <div class="conv-grid">
+            <div class="field-group">
+              <label class="field-label" for="fromInput">From</label>
+              <input class="conv-input" id="fromInput" type="number" step="any" value="1" inputmode="decimal" />
+              <select class="conv-select" id="fromUnit" aria-label="From unit"></select>
+            </div>
+
+            <button class="swap-btn" id="swapBtn" type="button" aria-label="Swap units" title="Swap units">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m16 3 4 4-4 4" />
+                <path d="M20 7H4" />
+                <path d="m8 21-4-4 4-4" />
+                <path d="M4 17h16" />
+              </svg>
+            </button>
+
+            <div class="field-group">
+              <span class="field-label">To</span>
+              <div class="conv-result-box" id="toOutput" aria-live="polite">12</div>
+              <select class="conv-select" id="toUnit" aria-label="To unit"></select>
+            </div>
+          </div>
+
+          <div class="conv-footer">
+            <span class="formula-pill" id="formulaText">1 ft = 12 in</span>
+            <button class="copy-pill" id="copyConvBtn" type="button">Copy Result</button>
+          </div>
+        </div>
+
+        <div class="quick-section">
+          <h2>Quick Conversions</h2>
+          <div class="quick-grid" id="quickGrid"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    © <span id="yearSpan"></span> calca — Free Calculator &amp; Measurements Converter
+  </footer>
+
+  <div class="modal-backdrop" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsHeading">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="settingsHeading">Settings</h2>
+        <button class="icon-btn" id="closeSettingsBtn" type="button" aria-label="Close settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="setting-block">
+        <span class="setting-label">Theme</span>
+        <div class="seg-group" id="themeGroup">
+          <button class="seg-btn" type="button" data-theme-val="dark">Black (Dark)</button>
+          <button class="seg-btn" type="button" data-theme-val="light">White (Light)</button>
+        </div>
+      </div>
+
+      <div class="setting-block">
+        <span class="setting-label">Letter Size</span>
+        <div class="seg-group three" id="sizeGroup">
+          <button class="seg-btn" type="button" data-size-val="small">Small</button>
+          <button class="seg-btn" type="button" data-size-val="medium">Medium</button>
+          <button class="seg-btn" type="button" data-size-val="large">Large</button>
+        </div>
+      </div>
+
+      <div class="setting-block">
+        <span class="setting-label">Customer Service Email</span>
+        <div class="email-card">
+          <div class="email-row">
+            <a class="email-addr" id="supportEmailLink" href="mailto:support@calca.app">support@calca.app</a>
+            <button class="copy-pill" id="copyEmailBtn" type="button">Copy</button>
+          </div>
+          <span style="font-size: 0.78rem; color: var(--text-muted);">Questions or feedback? Reach out anytime.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // Change this single line to your own real email before publishing
+    const CUSTOMER_SERVICE_EMAIL = "support@calca.app";
+
+    const state = {
+      view: "calculator",
+      theme: "dark",
+      size: "medium",
+      tokens: [],
+      current: "0",
+      justEvaluated: false,
+      history: [],
+      category: "length",
+      fromUnit: "ft",
+      toUnit: "in"
+    };
+
+    const UNIT_DATA = {
+      length: {
+        label: "Length",
+        units: {
+          ft: { name: "Feet (ft)", factor: 0.3048 },
+          in: { name: "Inches (in)", factor: 0.0254 },
+          cm: { name: "Centimeters (cm)", factor: 0.01 },
+          m:  { name: "Meters (m)", factor: 1 },
+          km: { name: "Kilometers (km)", factor: 1000 },
+          mi: { name: "Miles (mi)", factor: 1609.344 },
+          yd: { name: "Yards (yd)", factor: 0.9144 },
+          mm: { name: "Millimeters (mm)", factor: 0.001 }
+        },
+        defaults: ["ft", "in"]
+      },
+      weight: {
+        label: "Weight",
+        units: {
+          kg: { name: "Kilograms (kg)", factor: 1 },
+          lbs:{ name: "Pounds (lbs)", factor: 0.45359237 },
+          g:  { name: "Grams (g)", factor: 0.001 },
+          oz: { name: "Ounces (oz)", factor: 0.028349523125 },
+          st: { name: "Stone (st)", factor: 6.35029318 },
+          t:  { name: "Metric Tons (t)", factor: 1000 }
+        },
+        defaults: ["kg", "lbs"]
+      },
+      temperature: {
+        label: "Temperature",
+        units: {
+          c: { name: "Celsius (°C)" },
+          f: { name: "Fahrenheit (°F)" },
+          k: { name: "Kelvin (K)" }
+        },
+        defaults: ["c", "f"]
+      },
+      volume: {
+        label: "Volume",
+        units: {
+          l:   { name: "Liters (L)", factor: 1 },
+          ml:  { name: "Milliliters (mL)", factor: 0.001 },
+          gal: { name: "Gallons (US gal)", factor: 3.785411784 },
+          cup: { name: "Cups (US)", factor: 0.2365882365 },
+          floz:{ name: "Fluid Ounces (fl oz)", factor: 0.0295735295625 }
+        },
+        defaults: ["l", "gal"]
+      },
+      area: {
+        label: "Area",
+        units: {
+          sqft: { name: "Square Feet (sq ft)", factor: 0.09290304 },
+          sqm:  { name: "Square Meters (sq m)", factor: 1 },
+          sqkm: { name: "Square Kilometers (km²)", factor: 1000000 },
+          acre: { name: "Acres", factor: 4046.8564224 }
+        },
+        defaults: ["sqft", "sqm"]
+      }
+    };
+
+    const QUICK_PRESETS = [
+      { category: "length", from: "ft", to: "in", label: "ft → in", sub: "1 ft = 12 in" },
+      { category: "weight", from: "kg", to: "lbs", label: "kg → lbs", sub: "1 kg ≈ 2.205 lbs" },
+      { category: "length", from: "km", to: "mi", label: "km → miles", sub: "1 km ≈ 0.621 mi" },
+      { category: "length", from: "in", to: "cm", label: "in → cm", sub: "1 in = 2.54 cm" },
+      { category: "temperature", from: "c", to: "f", label: "°C → °F", sub: "0 °C = 32 °F" },
+      { category: "volume", from: "l", to: "gal", label: "L → gal", sub: "1 L ≈ 0.264 gal" },
+      { category: "length", from: "m", to: "ft", label: "m → ft", sub: "1 m ≈ 3.281 ft" },
+      { category: "weight", from: "lbs", to: "kg", label: "lbs → kg", sub: "1 lb ≈ 0.454 kg" }
+    ];
+
+    function loadStorage(key, fallback) {
+      try {
+        const val = localStorage.getItem(key);
+        return val ? JSON.parse(val) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function saveStorage(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (e) {}
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2000);
+    }
+
+    function copyText(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast(successMsg);
+      } catch (e) {
+        showToast("Could not copy");
+      }
+      document.body.removeChild(ta);
+    }
+
+    function applyPreferences() {
+      document.documentElement.setAttribute("data-theme", state.theme);
+      document.documentElement.setAttribute("data-size", state.size);
+
+      document.querySelectorAll("[data-theme-val]").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.themeVal === state.theme);
+      });
+      document.querySelectorAll("[data-size-val]").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.sizeVal === state.size);
+      });
+    }
+
+    function switchView(viewName) {
+      state.view = viewName;
+      document.getElementById("calculatorView").classList.toggle("active", viewName === "calculator");
+      document.getElementById("measurementsView").classList.toggle("active", viewName === "measurements");
+      document.getElementById("measurementsBtn").classList.toggle("active", viewName === "measurements");
+    }
+
+    function evaluateTokens(tokens) {
+      if (!tokens.length) return null;
+      const clean = tokens.slice();
+      const ops = new Set(["+", "−", "×", "÷"]);
+      while (clean.length && ops.has(clean[clean.length - 1])) clean.pop();
+      if (!clean.length) return null;
+
+      const output = [];
+      const opStack = [];
+      const prec = { "+": 1, "−": 1, "×": 2, "÷": 2 };
+
+      for (const t of clean) {
+        if (ops.has(t)) {
+          while (opStack.length && prec[opStack[opStack.length - 1]] >= prec[t]) {
+            output.push(opStack.pop());
+          }
+          opStack.push(t);
+        } else {
+          const n = parseFloat(t);
+          if (Number.isNaN(n)) return null;
+          output.push(n);
+        }
+      }
+      while (opStack.length) output.push(opStack.pop());
+
+      const stack = [];
+      for (const t of output) {
+        if (typeof t === "number") {
+          stack.push(t);
+        } else {
+          const b = stack.pop();
+          const a = stack.pop();
+          if (a === undefined || b === undefined) return null;
+          if (t === "+") stack.push(a + b);
+          else if (t === "−") stack.push(a - b);
+          else if (t === "×") stack.push(a * b);
+          else if (t === "÷") {
+            if (b === 0) return "ERROR_DIV_ZERO";
+            stack.push(a / b);
+          }
+        }
+      }
+      return stack.length === 1 ? stack[0] : null;
+    }
+
+    function formatNum(num) {
+      if (num === "ERROR_DIV_ZERO") return "Can't divide by 0";
+      if (typeof num !== "number" || !Number.isFinite(num)) return "Error";
+      const rounded = Math.round(num * 1e10) / 1e10;
+      if (Math.abs(rounded) >= 1e12 || (Math.abs(rounded) > 0 && Math.abs(rounded) < 1e-7)) {
+        return rounded.toExponential(6).replace(/\.?0+e/, "e");
+      }
+      return rounded.toLocaleString("en-US", { maximumFractionDigits: 8 });
+    }
+
+    function renderCalculator() {
+      const exprEl = document.getElementById("calcExpr");
+      const resEl = document.getElementById("calcResult");
+      const prevEl = document.getElementById("calcPreview");
+
+      exprEl.textContent = state.tokens.join(" ");
+      resEl.textContent = state.current;
+
+      if (state.tokens.length >= 2 && !state.justEvaluated && state.current !== "Error" && state.current !== "Can't divide by 0") {
+        const preview = evaluateTokens([...state.tokens, state.current]);
+        if (preview !== null && preview !== "ERROR_DIV_ZERO") {
+          prevEl.textContent = "= " + formatNum(preview);
+        } else {
+          prevEl.textContent = "";
+        }
+      } else {
+        prevEl.textContent = "";
+      }
+    }
+
+    function inputDigit(d) {
+      if (state.justEvaluated) {
+        state.tokens = [];
+        state.current = d === "." ? "0." : d;
+        state.justEvaluated = false;
+        renderCalculator();
+        return;
+      }
+      if (state.current === "Error" || state.current === "Can't divide by 0") {
+        state.current = d === "." ? "0." : d;
+        renderCalculator();
+        return;
+      }
+      if (d === "." && state.current.includes(".")) return;
+      if (state.current === "0" && d !== ".") state.current = d;
+      else if (state.current === "-0" && d !== ".") state.current = "-" + d;
+      else if (state.current.replace("-", "").length < 15) state.current += d;
+      renderCalculator();
+    }
+
+    function inputOperator(op) {
+      const ops = new Set(["+", "−", "×", "÷"]);
+      if (state.current === "Error" || state.current === "Can't divide by 0") {
+        state.current = "0";
+        state.tokens = [];
+      }
+      if (state.justEvaluated) {
+        state.tokens = [state.current.replace(/,/g, ""), op];
+        state.current = "0";
+        state.justEvaluated = false;
+        renderCalculator();
+        return;
+      }
+      if (state.tokens.length && ops.has(state.tokens[state.tokens.length - 1]) && state.current === "0") {
+        state.tokens[state.tokens.length - 1] = op;
+      } else {
+        state.tokens.push(state.current);
+        state.tokens.push(op);
+        state.current = "0";
+      }
+      renderCalculator();
+    }
+
+    function clearAll() {
+      state.tokens = [];
+      state.current = "0";
+      state.justEvaluated = false;
+      renderCalculator();
+    }
+
+    function backspace() {
+      if (state.justEvaluated) {
+        clearAll();
+        return;
+      }
+      if (state.current.length > 1 && !(state.current.length === 2 && state.current.startsWith("-"))) {
+        state.current = state.current.slice(0, -1);
+      } else {
+        state.current = "0";
+      }
+      renderCalculator();
+    }
+
+    function toggleSign() {
+      if (state.current === "0" || state.current === "Error" || state.current === "Can't divide by 0") return;
+      state.current = state.current.startsWith("-") ? state.current.slice(1) : "-" + state.current;
+      renderCalculator();
+    }
+
+    function applyPercent() {
+      const val = parseFloat(state.current);
+      if (Number.isNaN(val)) return;
+      state.current = String(Math.round((val / 100) * 1e10) / 1e10);
+      renderCalculator();
+    }
+
+    function evaluateEquals() {
+      if (state.justEvaluated || (!state.tokens.length && state.current === "0")) return;
+      const fullTokens = [...state.tokens, state.current];
+      const result = evaluateTokens(fullTokens);
+      if (result === null) return;
+
+      const exprText = fullTokens.join(" ");
+      const formatted = formatNum(result);
+
+      if (result !== "ERROR_DIV_ZERO") {
+        state.history.unshift({ expr: exprText, value: String(Math.round(result * 1e10) / 1e10), display: formatted });
+        state.history = state.history.slice(0, 15);
+        saveStorage("calca_history", state.history);
+        renderHistory();
+      }
+
+      state.tokens = [];
+      state.current = result === "ERROR_DIV_ZERO" ? formatted : String(Math.round(result * 1e10) / 1e10);
+      state.justEvaluated = true;
+      renderCalculator();
+    }
+
+    function renderHistory() {
+      const list = document.getElementById("historyList");
+      if (!state.history.length) {
+        list.innerHTML = '<div class="history-empty">No calculations yet. Try 2 + 2.</div>';
+        return;
+      }
+      list.innerHTML = "";
+      state.history.forEach((item) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "history-item";
+        btn.innerHTML = `<span class="h-expr"></span><span class="h-val"></span>`;
+        btn.querySelector(".h-expr").textContent = item.expr;
+        btn.querySelector(".h-val").textContent = "= " + item.display;
+        btn.addEventListener("click", () => {
+          state.tokens = [];
+          state.current = item.value;
+          state.justEvaluated = true;
+          renderCalculator();
+        });
+        list.appendChild(btn);
+      });
+    }
+
+    function convertValue(val, category, from, to) {
+      if (Number.isNaN(val)) return null;
+      if (category === "temperature") {
+        let c = val;
+        if (from === "f") c = (val - 32) * (5 / 9);
+        else if (from === "k") c = val - 273.15;
+
+        if (to === "c") return c;
+        if (to === "f") return c * (9 / 5) + 32;
+        if (to === "k") return c + 273.15;
+      }
+      const fromFactor = UNIT_DATA[category].units[from].factor;
+      const toFactor = UNIT_DATA[category].units[to].factor;
+      return (val * fromFactor) / toFactor;
+    }
+
+    function renderCatTabs() {
+      const wrap = document.getElementById("catTabs");
+      wrap.innerHTML = "";
+      Object.entries(UNIT_DATA).forEach(([key, data]) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "cat-tab" + (state.category === key ? " active" : "");
+        btn.textContent = data.label;
+        btn.setAttribute("role", "tab");
+        btn.setAttribute("aria-selected", String(state.category === key));
+        btn.addEventListener("click", () => {
+          state.category = key;
+          state.fromUnit = data.defaults[0];
+          state.toUnit = data.defaults[1];
+          renderCatTabs();
+          renderUnitSelects();
+          updateConversion();
+        });
+        wrap.appendChild(btn);
+      });
+    }
+
+    function renderUnitSelects() {
+      const fromSel = document.getElementById("fromUnit");
+      const toSel = document.getElementById("toUnit");
+      const units = UNIT_DATA[state.category].units;
+
+      fromSel.innerHTML = "";
+      toSel.innerHTML = "";
+      Object.entries(units).forEach(([code, info]) => {
+        const opt1 = document.createElement("option");
+        opt1.value = code;
+        opt1.textContent = info.name;
+        fromSel.appendChild(opt1);
+
+        const opt2 = document.createElement("option");
+        opt2.value = code;
+        opt2.textContent = info.name;
+        toSel.appendChild(opt2);
+      });
+
+      fromSel.value = state.fromUnit;
+      toSel.value = state.toUnit;
+    }
+
+    function updateConversion() {
+      const raw = document.getElementById("fromInput").value;
+      const num = parseFloat(raw);
+      const outEl = document.getElementById("toOutput");
+      const formulaEl = document.getElementById("formulaText");
+
+      if (raw === "" || Number.isNaN(num)) {
+        outEl.textContent = "—";
+        formulaEl.textContent = "Enter a value to convert";
+        return;
+      }
+
+      const result = convertValue(num, state.category, state.fromUnit, state.toUnit);
+      outEl.textContent = formatNum(result);
+
+      if (state.category === "temperature") {
+        const ref = convertValue(1, "temperature", state.fromUnit, state.toUnit);
+        formulaEl.textContent = `1 °${state.fromUnit.toUpperCase()} = ${formatNum(ref)} °${state.toUnit.toUpperCase()}`;
+      } else {
+        const ref = convertValue(1, state.category, state.fromUnit, state.toUnit);
+        formulaEl.textContent = `1 ${state.fromUnit} = ${formatNum(ref)} ${state.toUnit}`;
+      }
+    }
+
+    function renderQuickPresets() {
+      const grid = document.getElementById("quickGrid");
+      grid.innerHTML = "";
+      QUICK_PRESETS.forEach(p => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "quick-btn";
+        btn.innerHTML = `<strong>${p.label}</strong><span>${p.sub}</span>`;
+        btn.addEventListener("click", () => {
+          state.category = p.category;
+          state.fromUnit = p.from;
+          state.toUnit = p.to;
+          renderCatTabs();
+          renderUnitSelects();
+          document.getElementById("fromInput").value = "1";
+          updateConversion();
+        });
+        grid.appendChild(btn);
+      });
+    }
+
+    function openSettings() {
+      document.getElementById("settingsModal").classList.add("open");
+    }
+
+    function closeSettings() {
+      document.getElementById("settingsModal").classList.remove("open");
+    }
+
+    function init() {
+      state.theme = loadStorage("calca_theme", "dark");
+      state.size = loadStorage("calca_size", "medium");
+      state.history = loadStorage("calca_history", []);
+
+      document.getElementById("yearSpan").textContent = new Date().getFullYear();
+      const emailLink = document.getElementById("supportEmailLink");
+      emailLink.textContent = CUSTOMER_SERVICE_EMAIL;
+      emailLink.href = "mailto:" + CUSTOMER_SERVICE_EMAIL;
+
+      applyPreferences();
+      renderCalculator();
+      renderHistory();
+      renderCatTabs();
+      renderUnitSelects();
+      updateConversion();
+      renderQuickPresets();
+
+      document.getElementById("brandBtn").addEventListener("click", () => switchView("calculator"));
+      document.getElementById("measurementsBtn").addEventListener("click", () => {
+        switchView(state.view === "measurements" ? "calculator" : "measurements");
+      });
+
+      document.getElementById("settingsBtn").addEventListener("click", openSettings);
+      document.getElementById("closeSettingsBtn").addEventListener("click", closeSettings);
+      document.getElementById("settingsModal").addEventListener("click", (e) => {
+        if (e.target.id === "settingsModal") closeSettings();
+      });
+
+      document.querySelectorAll("[data-theme-val]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.theme = btn.dataset.themeVal;
+          saveStorage("calca_theme", state.theme);
+          applyPreferences();
+        });
+      });
+
+      document.querySelectorAll("[data-size-val]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.size = btn.dataset.sizeVal;
+          saveStorage("calca_size", state.size);
+          applyPreferences();
+        });
+      });
+
+      document.getElementById("copyEmailBtn").addEventListener("click", () => {
+        copyText(CUSTOMER_SERVICE_EMAIL, "Email copied!");
+      });
+
+      document.getElementById("keypad").addEventListener("click", (e) => {
+        const btn = e.target.closest("button");
+        if (!btn) return;
+        if (btn.dataset.num !== undefined) inputDigit(btn.dataset.num);
+        else if (btn.dataset.op) inputOperator(btn.dataset.op);
+        else if (btn.dataset.action === "clear") clearAll();
+        else if (btn.dataset.action === "backspace") backspace();
+        else if (btn.dataset.action === "percent") applyPercent();
+        else if (btn.dataset.action === "sign") toggleSign();
+        else if (btn.dataset.action === "equals") evaluateEquals();
+      });
+
+      document.getElementById("clearHistoryBtn").addEventListener("click", () => {
+        state.history = [];
+        saveStorage("calca_history", []);
+        renderHistory();
+      });
+
+      document.getElementById("fromInput").addEventListener("input", updateConversion);
+      document.getElementById("fromUnit").addEventListener("change", (e) => {
+        state.fromUnit = e.target.value;
+        updateConversion();
+      });
+      document.getElementById("toUnit").addEventListener("change", (e) => {
+        state.toUnit = e.target.value;
+        updateConversion();
+      });
+      document.getElementById("swapBtn").addEventListener("click", () => {
+        const tmp = state.fromUnit;
+        state.fromUnit = state.toUnit;
+        state.toUnit = tmp;
+        renderUnitSelects();
+        updateConversion();
+      });
+      document.getElementById("copyConvBtn").addEventListener("click", () => {
+        const val = document.getElementById("toOutput").textContent;
+        if (val && val !== "—") copyText(val, "Result copied!");
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (document.getElementById("settingsModal").classList.contains("open")) {
+          if (e.key === "Escape") closeSettings();
+          return;
+        }
+        if (state.view !== "calculator") return;
+        if (e.key >= "0" && e.key <= "9") inputDigit(e.key);
+        else if (e.key === ".") inputDigit(".");
+        else if (e.key === "+") inputOperator("+");
+        else if (e.key === "-") inputOperator("−");
+        else if (e.key === "*") inputOperator("×");
+        else if (e.key === "/") { e.preventDefault(); inputOperator("÷"); }
+        else if (e.key === "%") applyPercent();
+        else if (e.key === "Enter" || e.key === "=") { e.preventDefault(); evaluateEquals(); }
+        else if (e.key === "Backspace") backspace();
+        else if (e.key === "Escape") clearAll();
+      });
+    }
+
+    init();
+  </script>
+</body>
+</html>
